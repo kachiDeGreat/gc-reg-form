@@ -4,6 +4,7 @@ import { SkeletonLoader } from './components/SkeletonLoader';
 import { Stepper } from './components/Stepper';
 import { ErrorBanner, SuccessView } from './components/StatusViews';
 import { ToastContainer, type ToastItem, type ToastVariant } from './components/Toast';
+import { TurnstileWidget } from './components/TurnstileWidget';
 import { ChurchInfoStep } from './components/steps/ChurchInfoStep';
 import { FamilyStep } from './components/steps/FamilyStep';
 import { LocationOriginStep } from './components/steps/LocationOriginStep';
@@ -94,7 +95,10 @@ export function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submissionResult, setSubmissionResult] = useState<SubmissionResult | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
   const [canScrollDown, setCanScrollDown] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -117,6 +121,8 @@ export function App() {
     setIsSubmitting(false);
     setSubmitError(null);
     setSubmissionResult(null);
+    setTurnstileToken(null);
+    setTurnstileReset((prev) => prev + 1);
   }, []);
 
   useEffect(() => {
@@ -314,11 +320,18 @@ export function App() {
       return;
     }
 
+    if (turnstileSiteKey && !turnstileToken) {
+      const msg = 'Please complete the human verification check before submitting.';
+      setSubmitError(msg);
+      pushToast('Verification required', msg, 'error');
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError(null);
 
     try {
-      const result = await submitRegistration(formData);
+      const result = await submitRegistration(formData, turnstileToken);
       setSubmissionResult(result);
       pushToast(
         'Registration complete',
@@ -331,6 +344,8 @@ export function App() {
           ? err.message
           : 'Network error: unable to submit registration. Please check your connection and try again.';
       setSubmitError(message);
+      setTurnstileToken(null);
+      setTurnstileReset((prev) => prev + 1);
       pushToast('Submission failed', message, 'error');
     } finally {
       setIsSubmitting(false);
@@ -458,15 +473,36 @@ export function App() {
                   )}
 
                   {currentStep === 5 && (
-                    <ReviewStep
-                      data={formData}
-                      onEditStep={(stepIndex) =>
-                        navigateToStep(
-                          stepIndex,
-                          stepIndex >= currentStep ? 'forward' : 'backward'
-                        )
-                      }
-                    />
+                    <>
+                      <ReviewStep
+                        data={formData}
+                        onEditStep={(stepIndex) =>
+                          navigateToStep(
+                            stepIndex,
+                            stepIndex >= currentStep ? 'forward' : 'backward'
+                          )
+                        }
+                      />
+                      {turnstileSiteKey && (
+                        <TurnstileWidget
+                          siteKey={turnstileSiteKey}
+                          resetSignal={turnstileReset}
+                          onVerify={(token) => {
+                            setTurnstileToken(token);
+                            setSubmitError(null);
+                          }}
+                          onExpire={() => setTurnstileToken(null)}
+                          onError={() => {
+                            setTurnstileToken(null);
+                            pushToast(
+                              'Verification error',
+                              'Could not load Cloudflare verification. Please retry.',
+                              'error'
+                            );
+                          }}
+                        />
+                      )}
+                    </>
                   )}
                 </div>
 

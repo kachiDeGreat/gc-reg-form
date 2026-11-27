@@ -122,9 +122,31 @@ function buildPayload(
   };
 }
 
+async function verifyTurnstileToken(token: string): Promise<void> {
+  const response = await fetch('/api/verify-turnstile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token }),
+  });
+
+  if (!response.ok) {
+    const data = (await response.json().catch(() => ({}))) as { error?: string };
+    throw new Error(data.error ?? 'Human verification failed. Please try again.');
+  }
+}
+
 export async function submitRegistration(
-  data: RegistrationFormData
+  data: RegistrationFormData,
+  turnstileToken?: string | null
 ): Promise<SubmissionResult> {
+  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+  if (turnstileSiteKey) {
+    if (!turnstileToken) {
+      throw new Error('Please complete the human verification check before submitting.');
+    }
+    await verifyTurnstileToken(turnstileToken);
+  }
+
   let photoUrl: string | null = null;
   if (data.profileImage) {
     photoUrl = await uploadPhotoToCloudinary(

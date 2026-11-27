@@ -2368,3 +2368,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+.turnstile-box {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-start;
+}
