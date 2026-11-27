@@ -322,12 +322,9 @@ export function App() {
       setSubmissionResult(result);
       pushToast(
         'Registration complete',
-        'Redirecting you to graceconsulate.church...',
+        'Your details have been saved successfully.',
         'success'
       );
-      window.setTimeout(() => {
-        window.location.href = 'https://graceconsulate.church';
-      }, 1500);
     } catch (err) {
       const message =
         err instanceof Error
@@ -373,7 +370,7 @@ export function App() {
           <SkeletonLoader />
         ) : submissionResult ? (
           <div className="card-single-panel">
-            <SuccessView result={submissionResult} />
+            <SuccessView result={submissionResult} onReset={resetForm} />
           </div>
         ) : (
           <div className="card-workspace">

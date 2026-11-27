@@ -1,4 +1,4 @@
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, RotateCcw } from 'lucide-react';
 import type { SubmissionResult } from '../types/registration';
 
 interface ErrorBannerProps {
@@ -27,9 +27,10 @@ export function ErrorBanner({ message, onDismiss }: ErrorBannerProps) {
 
 interface SuccessViewProps {
   result: SubmissionResult;
+  onReset: () => void;
 }
 
-export function SuccessView({ result }: SuccessViewProps) {
+export function SuccessView({ result, onReset }: SuccessViewProps) {
   const { personalInfo, churchInfo } = result.payload;
 
   return (
@@ -47,9 +48,14 @@ export function SuccessView({ result }: SuccessViewProps) {
       </h2>
       <p className="success-subtitle">
         {churchInfo.attendanceType === 'first-timer'
-          ? 'Thank you for worshipping with us. Redirecting you to graceconsulate.church...'
-          : 'Your details have been saved. Redirecting you to graceconsulate.church...'}
+          ? 'Thank you for worshipping with us. We are glad to have you at Grace Consulate.'
+          : 'Your registration details have been saved successfully.'}
       </p>
+
+      <button type="button" className="btn-secondary btn-with-icon" onClick={onReset}>
+        <RotateCcw size={16} aria-hidden="true" />
+        Register Another Person
+      </button>
     </div>
   );
 }
