@@ -129,7 +129,7 @@ export function App() {
     if (!submitError) return;
     const timer = window.setTimeout(() => {
       setSubmitError(null);
-    }, 3000);
+    }, 5000);
     return () => window.clearTimeout(timer);
   }, [submitError]);
 

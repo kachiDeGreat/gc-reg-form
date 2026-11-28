@@ -125,30 +125,15 @@ function buildPayload(
 }
 
 async function verifyTurnstileToken(token: string): Promise<void> {
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 5000);
+  const response = await fetch('/api/verify-turnstile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token }),
+  });
 
-  try {
-    const response = await fetch('/api/verify-turnstile', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token }),
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      const data = (await response.json().catch(() => ({}))) as { error?: string };
-      throw new Error(data.error ?? 'Human verification failed. Please try again.');
-    }
-  } catch (err) {
-    if (err instanceof DOMException && err.name === 'AbortError') {
-      throw new Error('Verification timed out after 5 seconds. Please try again.', {
-        cause: err,
-      });
-    }
-    throw err;
-  } finally {
-    window.clearTimeout(timeoutId);
+  if (!response.ok) {
+    const data = (await response.json().catch(() => ({}))) as { error?: string };
+    throw new Error(data.error ?? 'Human verification failed. Please try again.');
   }
 }
 
