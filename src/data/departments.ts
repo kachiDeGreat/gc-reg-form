@@ -35,7 +35,7 @@ export const CHURCH_DEPARTMENTS: ChurchDepartment[] = [
     id: 'greeters',
     name: 'Greeters',
     description:
-      'The first face of Grace—welcoming everyone with smiles, warmth, and genuine love.',
+      'The first face of Grace Consulate, welcoming everyone with smiles, warmth, and genuine love.',
     recruiting: true,
   },
   {
