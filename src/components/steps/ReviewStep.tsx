@@ -137,6 +137,12 @@ export function ReviewStep({ data, onEditStep }: ReviewStepProps) {
                   <dd>{data.workerDepartment}</dd>
                 </div>
               )}
+              {data.isWorker === false && data.interestedDepartments.length > 0 && (
+                <div className="review-row">
+                  <dt>Interested Depts</dt>
+                  <dd>{data.interestedDepartments.join(', ')}</dd>
+                </div>
+              )}
             </>
           )}
           {data.attendanceType === 'first-timer' && (

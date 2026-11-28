@@ -126,7 +126,10 @@ export function ChurchInfoStep({
                 type="button"
                 role="radio"
                 aria-checked={data.isWorker === true}
-                onClick={() => onChange('isWorker', true)}
+                onClick={() => {
+                  onChange('isWorker', true);
+                  onChange('interestedDepartments', []);
+                }}
                 className={`segment-btn ${data.isWorker === true ? 'is-selected' : ''}`}
               >
                 Yes, I am a worker
@@ -172,6 +175,32 @@ export function ChurchInfoStep({
                 {errors.workerDepartment && (
                   <p className="field-error">{errors.workerDepartment}</p>
                 )}
+              </div>
+            </div>
+          )}
+
+          {data.isWorker === false && (
+            <div className="field-group">
+              <span className="field-label">
+                Available Departments to Join{' '}
+                <span className="optional-mark">(Optional)</span>
+              </span>
+              <div className="dept-grid">
+                {RECRUITING_DEPARTMENTS.map((dept) => {
+                  const selected = data.interestedDepartments.includes(dept.name);
+                  return (
+                    <button
+                      key={dept.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => onToggleDepartmentInterest(dept.name)}
+                      className={`dept-option ${selected ? 'is-selected' : ''}`}
+                    >
+                      <span className="dept-option-name">{dept.name}</span>
+                      <span className="dept-option-desc">{dept.description}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}

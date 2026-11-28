@@ -103,7 +103,9 @@ function buildPayload(
       workerDepartment: isMember && data.isWorker ? data.workerDepartment : null,
       wantsToJoinDepartment: !isMember ? data.wantsToJoinDepartment : null,
       interestedDepartments:
-        !isMember && data.wantsToJoinDepartment ? data.interestedDepartments : [],
+        (isMember && data.isWorker === false) || (!isMember && data.wantsToJoinDepartment)
+          ? data.interestedDepartments
+          : [],
       howDidYouHear: !isMember && data.howDidYouHear.trim() ? data.howDidYouHear.trim() : null,
       prayerRequest: data.prayerRequest.trim() || null,
     },

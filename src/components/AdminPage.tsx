@@ -868,6 +868,15 @@ export function AdminPage() {
                               <dd>{selectedRecord.churchInfo.workerDepartment}</dd>
                             </div>
                           )}
+                          {!selectedRecord.churchInfo.isWorker &&
+                            selectedRecord.churchInfo.interestedDepartments?.length > 0 && (
+                              <div className="review-row">
+                                <dt>Interested Depts</dt>
+                                <dd>
+                                  {selectedRecord.churchInfo.interestedDepartments.join(', ')}
+                                </dd>
+                              </div>
+                            )}
                         </>
                       )}
                       {selectedRecord.churchInfo.attendanceType === 'first-timer' && (
