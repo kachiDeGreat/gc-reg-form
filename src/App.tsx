@@ -474,15 +474,6 @@ export function App() {
 
                   {currentStep === 5 && (
                     <>
-                      <ReviewStep
-                        data={formData}
-                        onEditStep={(stepIndex) =>
-                          navigateToStep(
-                            stepIndex,
-                            stepIndex >= currentStep ? 'forward' : 'backward'
-                          )
-                        }
-                      />
                       {turnstileSiteKey && (
                         <TurnstileWidget
                           siteKey={turnstileSiteKey}
@@ -502,6 +493,15 @@ export function App() {
                           }}
                         />
                       )}
+                      <ReviewStep
+                        data={formData}
+                        onEditStep={(stepIndex) =>
+                          navigateToStep(
+                            stepIndex,
+                            stepIndex >= currentStep ? 'forward' : 'backward'
+                          )
+                        }
+                      />
                     </>
                   )}
                 </div>

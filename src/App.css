@@ -2370,7 +2370,7 @@
 }
 
 .turnstile-box {
-  margin-top: 14px;
+  margin-bottom: 14px;
   display: flex;
   justify-content: flex-start;
 }
