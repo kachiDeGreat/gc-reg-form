@@ -126,6 +126,14 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (!submitError) return;
+    const timer = window.setTimeout(() => {
+      setSubmitError(null);
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, [submitError]);
+
+  useEffect(() => {
     const trimmed = formData.email.trim();
     if (!EMAIL_REGEX.test(trimmed)) return;
     const timer = window.setTimeout(() => {
@@ -413,12 +421,7 @@ export function App() {
                 <div className="panel-divider" />
               </div>
 
-              {submitError && (
-                <ErrorBanner
-                  message={submitError}
-                  onDismiss={() => setSubmitError(null)}
-                />
-              )}
+              {submitError && <ErrorBanner message={submitError} />}
 
               <form onSubmit={handleSubmit} noValidate className="step-form">
                 <div

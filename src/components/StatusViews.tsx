@@ -3,24 +3,15 @@ import type { SubmissionResult } from '../types/registration';
 
 interface ErrorBannerProps {
   message: string;
-  onDismiss: () => void;
 }
 
-export function ErrorBanner({ message, onDismiss }: ErrorBannerProps) {
+export function ErrorBanner({ message }: ErrorBannerProps) {
   return (
     <div className="error-banner" role="alert">
       <div className="error-banner-body">
         <AlertCircle className="error-banner-icon" size={18} aria-hidden="true" />
         <span>{message}</span>
       </div>
-      <button
-        type="button"
-        className="error-banner-close"
-        onClick={onDismiss}
-        aria-label="Dismiss error"
-      >
-        Dismiss
-      </button>
     </div>
   );
 }
