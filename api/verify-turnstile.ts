@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 interface ApiRequest {
   method?: string;
   body?: { token?: string };
