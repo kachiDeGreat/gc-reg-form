@@ -47,10 +47,10 @@ export const CHURCH_DEPARTMENTS: ChurchDepartment[] = [
   },
   {
     id: 'kitchen',
-    name: 'Kitchen',
+    name: 'Angel\'s Kitchen',
     description:
       'Preparing and serving meals with love during services, events, and outreach programs.',
-    recruiting: false,
+    recruiting: true,
   },
   {
     id: 'protocol',

@@ -97,7 +97,8 @@ function buildPayload(
     },
     churchInfo: {
       attendanceType: data.attendanceType === 'first-timer' ? 'first-timer' : 'member',
-      churchGroup: isMember ? data.churchGroup : 'First Timer',
+      churchGroup: isMember ? data.churchGroups.join(', ') : 'First Timer',
+      churchGroups: isMember ? data.churchGroups : [],
       tribe: isMember ? data.tribe : 'Not Assigned',
       isWorker: isMember ? data.isWorker : null,
       workerDepartment: isMember && data.isWorker ? data.workerDepartment : null,

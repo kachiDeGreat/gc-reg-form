@@ -138,8 +138,8 @@ export function validateStep(stepIndex: number, data: RegistrationFormData): For
     if (!data.attendanceType) {
       errors.attendanceType = 'Please select member or first timer.';
     } else if (data.attendanceType === 'member') {
-      if (!data.churchGroup) {
-        errors.churchGroup = 'Please select your church group.';
+      if (data.churchGroups.length === 0) {
+        errors.churchGroups = 'Please select at least one church group.';
       }
       if (!data.tribe) {
         errors.tribe = 'Please select your tribe or choose "I don\'t have a tribe".';

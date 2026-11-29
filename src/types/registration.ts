@@ -30,7 +30,7 @@ export interface RegistrationFormData {
   state: string;
   lga: string;
   attendanceType: AttendanceType | '';
-  churchGroup: string;
+  churchGroups: string[];
   tribe: string;
   isWorker: boolean | null;
   workerDepartment: string;
@@ -73,6 +73,7 @@ export interface RegistrationSubmissionPayload {
   churchInfo: {
     attendanceType: AttendanceType;
     churchGroup: string;
+    churchGroups?: string[];
     tribe: string;
     isWorker: boolean | null;
     workerDepartment: string | null;

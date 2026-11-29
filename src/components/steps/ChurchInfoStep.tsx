@@ -12,6 +12,7 @@ interface ChurchInfoStepProps {
   errors: FormErrors;
   onChange: <K extends keyof RegistrationFormData>(field: K, value: RegistrationFormData[K]) => void;
   onAttendanceChange: (type: AttendanceType) => void;
+  onToggleChurchGroup: (group: string) => void;
   onToggleDepartmentInterest: (departmentName: string) => void;
 }
 
@@ -20,6 +21,7 @@ export function ChurchInfoStep({
   errors,
   onChange,
   onAttendanceChange,
+  onToggleChurchGroup,
   onToggleDepartmentInterest,
 }: ChurchInfoStepProps) {
   return (
@@ -64,24 +66,27 @@ export function ChurchInfoStep({
         <div className="conditional-panel">
           <div className="field-group">
             <span className="field-label">
-              Church Group <span className="required-mark">*</span>
+              Church Group <span className="required-mark">*</span>{' '}
+              <span className="optional-mark">(Select all that apply)</span>
             </span>
-            <div className="pill-grid" role="radiogroup" aria-label="Church Group">
-              {CHURCH_GROUPS.map((group) => (
-                <button
-                  key={group}
-                  type="button"
-                  role="radio"
-                  aria-checked={data.churchGroup === group}
-                  onClick={() => onChange('churchGroup', group)}
-                  className={`segment-btn ${data.churchGroup === group ? 'is-selected' : ''}`}
-                >
-                  {group}
-                </button>
-              ))}
+            <div className="pill-grid" role="group" aria-label="Church Group">
+              {CHURCH_GROUPS.map((group) => {
+                const selected = data.churchGroups.includes(group);
+                return (
+                  <button
+                    key={group}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => onToggleChurchGroup(group)}
+                    className={`segment-btn ${selected ? 'is-selected' : ''}`}
+                  >
+                    {group}
+                  </button>
+                );
+              })}
             </div>
             <div className="field-msg-slot">
-              {errors.churchGroup && <p className="field-error">{errors.churchGroup}</p>}
+              {errors.churchGroups && <p className="field-error">{errors.churchGroups}</p>}
             </div>
           </div>
 

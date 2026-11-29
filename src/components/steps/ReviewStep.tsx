@@ -121,7 +121,7 @@ export function ReviewStep({ data, onEditStep }: ReviewStepProps) {
             <>
               <div className="review-row">
                 <dt>Church Group</dt>
-                <dd>{data.churchGroup}</dd>
+                <dd>{data.churchGroups.join(', ')}</dd>
               </div>
               <div className="review-row">
                 <dt>Tribe</dt>

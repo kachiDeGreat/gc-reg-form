@@ -1090,27 +1090,47 @@ export function AdminPage() {
 
               <div className="field-row">
                 <div className="field-group">
-                  <label className="field-label">Church Group</label>
-                  <select
-                    value={editingRecord.churchInfo.churchGroup}
-                    onChange={(e) =>
-                      setEditingRecord({
-                        ...editingRecord,
-                        churchInfo: {
-                          ...editingRecord.churchInfo,
-                          churchGroup: e.target.value,
-                        },
-                      })
-                    }
-                    className="field-input field-select"
-                  >
-                    <option value="First Timer">First Timer</option>
-                    {CHURCH_GROUPS.map((g) => (
-                      <option key={g} value={g}>
-                        {g}
-                      </option>
-                    ))}
-                  </select>
+                  <span className="field-label">Church Group</span>
+                  <div className="pill-grid">
+                    {CHURCH_GROUPS.map((g) => {
+                      const currentGroups =
+                        editingRecord.churchInfo.churchGroups ??
+                        editingRecord.churchInfo.churchGroup
+                          .split(',')
+                          .map((s) => s.trim())
+                          .filter(Boolean);
+                      const selected = currentGroups.includes(g);
+                      return (
+                        <button
+                          key={g}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => {
+                            let nextGroups: string[];
+                            if (g === 'None') {
+                              nextGroups = selected ? [] : ['None'];
+                            } else {
+                              const withoutNone = currentGroups.filter((item) => item !== 'None');
+                              nextGroups = withoutNone.includes(g)
+                                ? withoutNone.filter((item) => item !== g)
+                                : [...withoutNone, g];
+                            }
+                            setEditingRecord({
+                              ...editingRecord,
+                              churchInfo: {
+                                ...editingRecord.churchInfo,
+                                churchGroups: nextGroups,
+                                churchGroup: nextGroups.join(', ') || 'None',
+                              },
+                            });
+                          }}
+                          className={`segment-btn ${selected ? 'is-selected' : ''}`}
+                        >
+                          {g}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="field-group">

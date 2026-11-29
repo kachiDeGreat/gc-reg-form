@@ -39,7 +39,7 @@ const INITIAL_DATA: RegistrationFormData = {
   state: '',
   lga: '',
   attendanceType: '',
-  churchGroup: '',
+  churchGroups: [],
   tribe: '',
   isWorker: null,
   workerDepartment: '',
@@ -231,7 +231,7 @@ export function App() {
     setFormData((prev) => ({
       ...prev,
       attendanceType: type,
-      churchGroup: type === 'member' ? prev.churchGroup : '',
+      churchGroups: type === 'member' ? prev.churchGroups : [],
       tribe: type === 'member' ? prev.tribe : '',
       isWorker: type === 'member' ? prev.isWorker : null,
       workerDepartment: type === 'member' ? prev.workerDepartment : '',
@@ -241,7 +241,7 @@ export function App() {
     setErrors((prev) => {
       const next = { ...prev };
       delete next.attendanceType;
-      delete next.churchGroup;
+      delete next.churchGroups;
       delete next.tribe;
       delete next.isWorker;
       delete next.workerDepartment;
@@ -249,6 +249,28 @@ export function App() {
       delete next.interestedDepartments;
       return next;
     });
+  };
+
+  const handleToggleChurchGroup = (group: string) => {
+    setFormData((prev) => {
+      let nextGroups: string[];
+      if (group === 'None') {
+        nextGroups = prev.churchGroups.includes('None') ? [] : ['None'];
+      } else {
+        const withoutNone = prev.churchGroups.filter((item) => item !== 'None');
+        nextGroups = withoutNone.includes(group)
+          ? withoutNone.filter((item) => item !== group)
+          : [...withoutNone, group];
+      }
+      return { ...prev, churchGroups: nextGroups };
+    });
+    if (errors.churchGroups) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next.churchGroups;
+        return next;
+      });
+    }
   };
 
   const handleToggleDepartmentInterest = (departmentName: string) => {
@@ -463,6 +485,7 @@ export function App() {
                       errors={errors}
                       onChange={handleFieldChange}
                       onAttendanceChange={handleAttendanceChange}
+                      onToggleChurchGroup={handleToggleChurchGroup}
                       onToggleDepartmentInterest={handleToggleDepartmentInterest}
                     />
                   )}
