@@ -571,7 +571,6 @@ export function App() {
                   {currentStep === 5 && (
                     <YouTubeStep
                       attendanceType={formData.attendanceType}
-                      hasVisitedChannel={hasVisitedYouTube}
                       onVisitChannel={() => setHasVisitedYouTube(true)}
                     />
                   )}
@@ -684,7 +683,7 @@ export function App() {
 
       <footer className="site-footer">
         <p>
-          Grace Consulate • 39 Chambley Street, Calabar &nbsp;|&nbsp; Powered by{' '}
+          Grace Consulate • 39 Chambley Street, Calabar &nbsp;|&nbsp; Built by{' '}
           <span className="footer-brand">IC24 Media</span>
         </p>
       </footer>

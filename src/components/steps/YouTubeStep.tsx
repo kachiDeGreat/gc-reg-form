@@ -1,16 +1,14 @@
-import { CheckCircle2, ExternalLink, Play } from 'lucide-react';
+import { ExternalLink, Play } from 'lucide-react';
 import { YOUTUBE_CHANNEL_URL } from '../../config/formConfig';
 import type { AttendanceType } from '../../types/registration';
 
 interface YouTubeStepProps {
   attendanceType: AttendanceType | '';
-  hasVisitedChannel: boolean;
   onVisitChannel: () => void;
 }
 
 export function YouTubeStep({
   attendanceType,
-  hasVisitedChannel,
   onVisitChannel,
 }: YouTubeStepProps) {
   const isFirstTimer = attendanceType === 'first-timer';
@@ -50,13 +48,6 @@ export function YouTubeStep({
           Subscribe to @GraceConsulate
           <ExternalLink size={14} aria-hidden="true" />
         </a>
-
-        {hasVisitedChannel && (
-          <p className="youtube-visited-note">
-            <CheckCircle2 size={14} aria-hidden="true" />
-            Channel opened — click Next Step below to review and finish your registration.
-          </p>
-        )}
       </div>
     </div>
   );
