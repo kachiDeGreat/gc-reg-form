@@ -1051,6 +1051,43 @@ export function AdminPage() {
                 </div>
               </div>
 
+              <div className="field-group">
+                <label className="field-label">Date of Birth (leave blank to clear)</label>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <input
+                    type="date"
+                    value={editingRecord.personalInfo.dateOfBirth}
+                    onChange={(e) =>
+                      setEditingRecord({
+                        ...editingRecord,
+                        personalInfo: {
+                          ...editingRecord.personalInfo,
+                          dateOfBirth: e.target.value,
+                        },
+                      })
+                    }
+                    className="field-input field-date-input"
+                  />
+                  {editingRecord.personalInfo.dateOfBirth && (
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() =>
+                        setEditingRecord({
+                          ...editingRecord,
+                          personalInfo: {
+                            ...editingRecord.personalInfo,
+                            dateOfBirth: '',
+                          },
+                        })
+                      }
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              </div>
+
               <div className="field-row">
                 <div className="field-group">
                   <label className="field-label">Current Address</label>

@@ -5,7 +5,7 @@ export interface ChurchDepartment {
   recruiting: boolean;
 }
 
-export const CHURCH_GROUPS = ['Alpha-Z', 'Men of Valor', 'Ladies of Valour', 'None'] as const;
+export const CHURCH_GROUPS = ['Alpha-Z', 'Men of Valor', 'Ladies of Colour', 'None'] as const;
 
 export const CHURCH_TRIBES = [
   'Tribe Levi',
