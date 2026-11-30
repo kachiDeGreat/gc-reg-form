@@ -2419,3 +2419,42 @@
 .btn-youtube:hover {
   background: #dc002c;
 }
+
+.youtube-preview-link {
+  display: block;
+  width: 168px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.youtube-preview-link:hover {
+  transform: translateY(-2px);
+  border-color: #ff0033;
+}
+
+.youtube-preview-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.btn-youtube-full {
+  width: 100%;
+  min-height: 44px;
+}
+
+.success-reset-link {
+  margin-top: 14px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.success-reset-link:hover {
+  color: var(--text-primary);
+}
