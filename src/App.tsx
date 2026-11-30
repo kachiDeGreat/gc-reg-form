@@ -11,10 +11,10 @@ import { LocationOriginStep } from './components/steps/LocationOriginStep';
 import { PersonalInfoStep } from './components/steps/PersonalInfoStep';
 import { PhotoStep } from './components/steps/PhotoStep';
 import { ReviewStep } from './components/steps/ReviewStep';
-import { FORM_STEPS } from './data/steps';
+import { YouTubeStep } from './components/steps/YouTubeStep';
 import { REQUIRE_PROFILE_PHOTO } from './config/formConfig';
 import { checkLiveDisposableEmail } from './data/disposableEmailDomains';
-import { EMAIL_REGEX, validateStep } from './utils/validation';
+import { FORM_STEPS } from './data/steps';
 import { submitRegistration } from './services/registrationService';
 import type {
   AttendanceType,
@@ -22,7 +22,10 @@ import type {
   RegistrationFormData,
   SubmissionResult,
 } from './types/registration';
+import { EMAIL_REGEX, validateStep } from './utils/validation';
 import './App.css';
+
+const STORAGE_KEY = 'gc_reg_form_draft_v1';
 
 const INITIAL_DATA: RegistrationFormData = {
   profileImage: null,
@@ -50,6 +53,53 @@ const INITIAL_DATA: RegistrationFormData = {
   children: [],
 };
 
+interface SavedDraft {
+  formData: RegistrationFormData;
+  currentStep: number;
+  highestCompleted: number;
+}
+
+function loadSavedDraft(): SavedDraft | null {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SavedDraft>;
+    if (!parsed.formData || typeof parsed.currentStep !== 'number') return null;
+    return {
+      formData: { ...INITIAL_DATA, ...parsed.formData },
+      currentStep: Math.min(Math.max(parsed.currentStep, 0), FORM_STEPS.length - 1),
+      highestCompleted:
+        typeof parsed.highestCompleted === 'number' ? parsed.highestCompleted : -1,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveDraft(draft: SavedDraft): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+  } catch {
+    try {
+      const compactDraft: SavedDraft = {
+        ...draft,
+        formData: { ...draft.formData, profileImage: null },
+      };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(compactDraft));
+    } catch {
+      // Ignore storage errors if private mode blocks localStorage
+    }
+  }
+}
+
+function clearSavedDraft(): void {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
 const STEP_HEADINGS = [
   {
     title: 'Let’s start with your personal details',
@@ -64,7 +114,7 @@ const STEP_HEADINGS = [
   {
     title: 'Add a profile photo',
     description:
-      'Optionally upload a clear headshot (max 2.5 MB).',
+      'Optionally upload a clear headshot (max 2.5 MB) to help our team recognize and welcome you.',
   },
   {
     title: 'Church group, tribe & service',
@@ -77,6 +127,11 @@ const STEP_HEADINGS = [
       'Optionally register your children so we can account for them in Children’s Church.',
   },
   {
+    title: 'Stay connected on YouTube',
+    description:
+      'Subscribe to Grace Consulate on YouTube so you never miss live services and messages.',
+  },
+  {
     title: 'Review your registration details',
     description:
       'Confirm everything below looks right before submitting your registration.',
@@ -84,10 +139,16 @@ const STEP_HEADINGS = [
 ];
 
 export function App() {
-  const [formData, setFormData] = useState<RegistrationFormData>(INITIAL_DATA);
-  const [currentStep, setCurrentStep] = useState(0);
+  const [initialDraft] = useState<SavedDraft | null>(() => loadSavedDraft());
+  const [formData, setFormData] = useState<RegistrationFormData>(
+    () => initialDraft?.formData ?? INITIAL_DATA
+  );
+  const [currentStep, setCurrentStep] = useState(() => initialDraft?.currentStep ?? 0);
   const [transitionDirection, setTransitionDirection] = useState<'forward' | 'backward'>('forward');
-  const [highestCompleted, setHighestCompleted] = useState(-1);
+  const [highestCompleted, setHighestCompleted] = useState(
+    () => initialDraft?.highestCompleted ?? -1
+  );
+  const [hasVisitedYouTube, setHasVisitedYouTube] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isMounting, setIsMounting] = useState(true);
   const [isStepLoading, setIsStepLoading] = useState(false);
@@ -102,27 +163,41 @@ export function App() {
   const [canScrollDown, setCanScrollDown] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  const checkScrollIndicator = useCallback(() => {
-    const el = scrollContainerRef.current;
-    if (!el) {
-      setCanScrollDown(false);
-      return;
-    }
-    const hasMoreBelow = el.scrollHeight - el.clientHeight - el.scrollTop > 14;
-    setCanScrollDown(hasMoreBelow);
-  }, []);
-
   const resetForm = useCallback(() => {
+    clearSavedDraft();
     setFormData(INITIAL_DATA);
     setCurrentStep(0);
     setTransitionDirection('forward');
     setHighestCompleted(-1);
+    setHasVisitedYouTube(false);
     setErrors({});
     setIsSubmitting(false);
     setSubmitError(null);
     setSubmissionResult(null);
     setTurnstileToken(null);
     setTurnstileReset((prev) => prev + 1);
+  }, []);
+
+  useEffect(() => {
+    if (submissionResult) return;
+    saveDraft({ formData, currentStep, highestCompleted });
+  }, [formData, currentStep, highestCompleted, submissionResult]);
+
+  useEffect(() => {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        resetForm();
+      }
+    };
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, [resetForm]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setIsMounting(false);
+    }, 900);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -142,21 +217,14 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [formData.email]);
 
-  useEffect(() => {
-    const handlePageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) {
-        resetForm();
-      }
-    };
-    window.addEventListener('pageshow', handlePageShow);
-    return () => window.removeEventListener('pageshow', handlePageShow);
-  }, [resetForm]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsMounting(false);
-    }, 900);
-    return () => window.clearTimeout(timer);
+  const checkScrollIndicator = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) {
+      setCanScrollDown(false);
+      return;
+    }
+    const hasMoreBelow = el.scrollHeight - el.clientHeight - el.scrollTop > 14;
+    setCanScrollDown(hasMoreBelow);
   }, []);
 
   useEffect(() => {
@@ -362,6 +430,7 @@ export function App() {
 
     try {
       const result = await submitRegistration(formData, turnstileToken);
+      clearSavedDraft();
       setSubmissionResult(result);
       pushToast(
         'Registration complete',
@@ -385,7 +454,8 @@ export function App() {
   const activeHeading = STEP_HEADINGS[currentStep];
   const isOptionalStepEmpty =
     (currentStep === 2 && !REQUIRE_PROFILE_PHOTO && !formData.profileImage) ||
-    (currentStep === 4 && formData.children.length === 0);
+    (currentStep === 4 && formData.children.length === 0) ||
+    (currentStep === 5 && !hasVisitedYouTube);
 
   return (
     <div className="page-shell">
@@ -499,6 +569,14 @@ export function App() {
                   )}
 
                   {currentStep === 5 && (
+                    <YouTubeStep
+                      attendanceType={formData.attendanceType}
+                      hasVisitedChannel={hasVisitedYouTube}
+                      onVisitChannel={() => setHasVisitedYouTube(true)}
+                    />
+                  )}
+
+                  {currentStep === 6 && (
                     <>
                       {turnstileSiteKey && (
                         <TurnstileWidget
@@ -605,7 +683,8 @@ export function App() {
       </main>
 
       <footer className="site-footer">
-        <p>Built by{' '}
+        <p>
+          Grace Consulate • 39 Chambley Street, Calabar &nbsp;|&nbsp; Powered by{' '}
           <span className="footer-brand">IC24 Media</span>
         </p>
       </footer>

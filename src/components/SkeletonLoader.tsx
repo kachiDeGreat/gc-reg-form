@@ -3,7 +3,7 @@ export function SkeletonLoader() {
     <div className="card-workspace skeleton-workspace" aria-busy="true" aria-label="Loading registration form">
       <aside className="workspace-sidebar">
         <div className="skeleton-stepper-list">
-          {Array.from({ length: 6 }).map((_, idx) => (
+          {Array.from({ length: 7 }).map((_, idx) => (
             <div key={idx} className="skeleton-stepper-item">
               <div className="skeleton-stepper-text">
                 <span className="skeleton-bar skeleton-w-90" />

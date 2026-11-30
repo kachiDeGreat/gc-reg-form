@@ -1,5 +1,4 @@
-import { AlertCircle, ExternalLink, Play } from 'lucide-react';
-import { YOUTUBE_CHANNEL_URL } from '../config/formConfig';
+import { AlertCircle, RotateCcw } from 'lucide-react';
 import type { SubmissionResult } from '../types/registration';
 
 interface ErrorBannerProps {
@@ -23,7 +22,7 @@ interface SuccessViewProps {
 }
 
 export function SuccessView({ result, onReset }: SuccessViewProps) {
-  const { personalInfo } = result.payload;
+  const { personalInfo, churchInfo } = result.payload;
 
   return (
     <div className="success-view">
@@ -34,42 +33,19 @@ export function SuccessView({ result, onReset }: SuccessViewProps) {
         </svg>
       </div>
 
-      <p className="step-eyebrow">Registration Complete</p>
-      <h2 className="success-title">Welcome, {personalInfo.firstName}</h2>
+      <p className="step-eyebrow">Done</p>
+      <h2 className="success-title">
+        Registration Complete, {personalInfo.firstName}
+      </h2>
       <p className="success-subtitle">
-        Your first task as part of the Grace Consulate family is to subscribe to our YouTube
-        channel (if you haven&apos;t already) so you never miss live services, sermons, and updates.
+        {churchInfo.attendanceType === 'first-timer'
+          ? 'Thank you for worshipping with us. We are glad to have you at Grace Consulate.'
+          : 'Your registration details have been saved successfully.'}
       </p>
 
-      <div className="success-youtube-box">
-        <a
-          href={YOUTUBE_CHANNEL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="youtube-preview-link"
-          aria-label="Open Grace Consulate YouTube channel to subscribe"
-        >
-          <img
-            src="/youtube-preview.jpg"
-            alt="Grace Consulate YouTube Channel (@GraceConsulate)"
-            className="youtube-preview-img"
-          />
-        </a>
-
-        <a
-          href={YOUTUBE_CHANNEL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-youtube btn-with-icon btn-youtube-full"
-        >
-          <Play size={15} fill="currentColor" aria-hidden="true" />
-          Subscribe to @GraceConsulate
-          <ExternalLink size={14} aria-hidden="true" />
-        </a>
-      </div>
-
-      <button type="button" className="success-reset-link" onClick={onReset}>
-        Register another person
+      <button type="button" className="btn-secondary btn-with-icon" onClick={onReset}>
+        <RotateCcw size={16} aria-hidden="true" />
+        Register Another Person
       </button>
     </div>
   );

@@ -25,6 +25,10 @@ export const FORM_STEPS: StepDefinition[] = [
     title: 'Children',
   },
   {
+    id: 'youtube',
+    title: 'YouTube',
+  },
+  {
     id: 'review',
     title: 'Complete',
   },
