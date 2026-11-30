@@ -683,8 +683,7 @@ export function App() {
 
       <footer className="site-footer">
         <p>
-          Grace Consulate • 39 Chambley Street, Calabar &nbsp;|&nbsp; Built by{' '}
-          <span className="footer-brand">IC24 Media</span>
+          Built by <span className="footer-brand">IC24 Media</span>
         </p>
       </footer>
     </div>
