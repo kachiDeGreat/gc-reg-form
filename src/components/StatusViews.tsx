@@ -1,4 +1,5 @@
-import { AlertCircle, RotateCcw } from 'lucide-react';
+import { AlertCircle, Play, RotateCcw } from 'lucide-react';
+import { YOUTUBE_CHANNEL_URL } from '../config/formConfig';
 import type { SubmissionResult } from '../types/registration';
 
 interface ErrorBannerProps {
@@ -43,10 +44,26 @@ export function SuccessView({ result, onReset }: SuccessViewProps) {
           : 'Your registration details have been saved successfully.'}
       </p>
 
-      <button type="button" className="btn-secondary btn-with-icon" onClick={onReset}>
-        <RotateCcw size={16} aria-hidden="true" />
-        Register Another Person
-      </button>
+      <div className="success-youtube-box">
+        <p className="success-youtube-copy">
+          Stay connected with live services, sermons, and midweek teachings on our YouTube channel.
+        </p>
+        <div className="success-actions-row">
+          <a
+            href={YOUTUBE_CHANNEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-youtube btn-with-icon"
+          >
+            <Play size={15} fill="currentColor" aria-hidden="true" />
+            Subscribe on YouTube
+          </a>
+          <button type="button" className="btn-secondary btn-with-icon" onClick={onReset}>
+            <RotateCcw size={15} aria-hidden="true" />
+            Register Another
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

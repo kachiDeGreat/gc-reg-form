@@ -2374,3 +2374,48 @@
   display: flex;
   justify-content: flex-start;
 }
+
+.success-youtube-box {
+  width: 100%;
+  margin-top: 6px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.success-youtube-copy {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.success-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-youtube {
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #ff0033;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.btn-youtube:hover {
+  background: #dc002c;
+}
