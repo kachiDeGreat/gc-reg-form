@@ -606,6 +606,7 @@ export function AdminPage() {
               <p>No matching registrations found.</p>
             </div>
           ) : (
+            <>
             <div className="admin-table-wrap">
               <table className="admin-table">
                 <thead>
@@ -715,6 +716,71 @@ export function AdminPage() {
                 </tbody>
               </table>
             </div>
+            <div className="admin-mobile-list">
+              {filteredRecords.map((rec) => {
+                const initials =
+                  `${rec.personalInfo.firstName[0] ?? ''}${rec.personalInfo.lastName[0] ?? ''}`.toUpperCase();
+                return (
+                  <div
+                    key={rec.id}
+                    className="admin-mobile-row"
+                    onClick={() => void handleOpenDetail(rec)}
+                  >
+                    <div className="admin-person-cell" style={{ minWidth: 0, flex: 1 }}>
+                      {rec.personalInfo.profileImage?.photoUrl ? (
+                        <img
+                          src={rec.personalInfo.profileImage.photoUrl}
+                          alt={rec.personalInfo.firstName}
+                          className="admin-avatar"
+                        />
+                      ) : (
+                        <span className="admin-avatar-fallback">{initials}</span>
+                      )}
+                      <div className="admin-mobile-info">
+                        <div className="admin-mobile-name-row">
+                          <strong className="admin-person-name">
+                            {rec.personalInfo.firstName} {rec.personalInfo.lastName}
+                          </strong>
+                          <span
+                            className={`admin-badge ${rec.churchInfo.attendanceType === 'member' ? 'is-member' : 'is-guest'}`}
+                          >
+                            {rec.churchInfo.attendanceType === 'member'
+                              ? 'Member'
+                              : 'First Timer'}
+                          </span>
+                        </div>
+                        <span className="admin-cell-muted admin-mobile-sub">
+                          {rec.churchInfo.churchGroup} • {formatDate(rec.metadata?.submittedAt)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      className="admin-row-actions"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        className="admin-icon-btn"
+                        onClick={() => setEditingRecord(structuredClone(rec))}
+                        aria-label={`Edit ${rec.personalInfo.firstName}`}
+                      >
+                        <Pencil size={14} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        className="admin-icon-btn is-danger"
+                        onClick={() => setDeletingRecord(rec)}
+                        aria-label={`Delete ${rec.personalInfo.firstName}`}
+                      >
+                        <Trash2 size={14} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            </>
           )}
         </section>
       </div>

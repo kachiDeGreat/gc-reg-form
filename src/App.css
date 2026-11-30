@@ -1857,30 +1857,34 @@
 .admin-insights-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .insight-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  padding: 14px 16px;
+  padding: 11px 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .insight-label {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .insight-value {
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
@@ -2457,4 +2461,145 @@
 
 .success-reset-link:hover {
   color: var(--text-primary);
+}
+
+/* Admin Responsive Mobile List & Compact Analytics */
+.admin-mobile-list {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .admin-insights-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .insight-card {
+    padding: 10px 10px;
+  }
+
+  .insight-label {
+    font-size: 0.64rem;
+  }
+
+  .insight-value {
+    font-size: 1.12rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-table-wrap {
+    display: none;
+  }
+
+  .admin-mobile-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .admin-mobile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+  }
+
+  .admin-mobile-row:last-child {
+    border-bottom: none;
+  }
+
+  .admin-mobile-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .admin-mobile-info {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .admin-mobile-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .admin-mobile-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-dashboard-shell {
+    padding: 12px 12px 24px;
+  }
+
+  .admin-container {
+    gap: 12px;
+  }
+
+  .admin-header {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .admin-header-actions {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .admin-header-actions .btn-secondary {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+
+  .admin-insights-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(92px, 1fr));
+    overflow-x: auto;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  .admin-insights-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .insight-card {
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+
+  .insight-label {
+    font-size: 0.62rem;
+  }
+
+  .insight-value {
+    font-size: 1.05rem;
+  }
+
+  .admin-toolbar {
+    gap: 8px;
+  }
+
+  .admin-tab-btn {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 0.76rem;
+  }
+
+  .admin-modal {
+    padding: 16px;
+    max-height: 92dvh;
+  }
 }
